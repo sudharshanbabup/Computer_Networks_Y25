@@ -30,9 +30,9 @@ async function box(el,l){const r=h('<p class="read" role="status"></p>'),v=h('<d
   if(f)el0.push(h(`<p>${st.s==='held'?'<b>Hidden</b> for students.':st.s==='open'?`<b>Open</b> for students${st.early?' (opened early)':''}.`:`Students see the slides from <b>${when(at)}</b>.`}</p>`));
   else if(st.s==='open'){}else el0.push(h(`<p class="lockd">${st.s==='held'?'The slides of this lecture will open a little later. Your professor will tell you.':`The slides open on <b>${when(at)}</b>.`} Everything else on this page is open now.</p>`));
   if(f||st.s==='open')el0.push(row(btn('Show the slides',act(()=>show(l.id,v)),'main'),files(l.id,r)));
-  if(f)el0.push(row(st.s==='open'&&!st.link?btn('Hide from students',act(async()=>{await set(l.id,'hold');await draw()})):btn(st.s==='held'?'Show to students again':'Open now for students',act(async()=>{await set(l.id,st.s==='held'&&Date.now()>=+new Date(at)?'':'open');await draw()})),btn('Copy link for students',b=>copy(l.id,b))));
+  if(f)el0.push(row(st.s==='open'&&!st.link?btn('Hide from students',act(async()=>{await set(l.id,'hold');await draw()})):btn(st.s==='held'?'Show to students again':'Open now for students',act(async()=>{await set(l.id,st.s==='held'&&Date.now()>=+new Date(at)?'':'open');await draw()})),btn('Copy link for students',b=>copy(l.id,b)),btn('Mail to the class',()=>MAILS.go({kind:'slides',to:'class',id:l.id}))));
   el.replaceChildren(h('<h2>Slides</h2>'),...el0,r,v)};try{await draw()}catch(e){el.replaceChildren(h('<h2>Slides</h2>'),h('<p>The slides could not be loaded. Please reload the page.</p>'))}}
 // a link with a key: remember it on this device
 const m=/^#(m[1-5]s[1-9])\?k=([\w+/%-]{40,60})$/.exec(location.hash);if(m){let k=decodeURIComponent(m[2]);while(k.length%4)k+='=';ls('k_'+m[1],k);history.replaceState(null,'','#'+m[1])}
 addEventListener('hashchange',()=>{const q=/^#(m[1-5]s[1-9])\?k=([\w+/%-]{40,60})$/.exec(location.hash);if(q){let k=decodeURIComponent(q[2]);while(k.length%4)k+='=';ls('k_'+q[1],k);location.replace('#'+q[1])}});
-return{files,locks,state,status,fac,own,login,logout,box,set,copy,when,day,asStudent:v=>v===undefined?ss('asStudent')==='1':ss('asStudent',v?'1':null)}})();
+return{link,files,locks,state,status,fac,own,login,logout,box,set,copy,when,day,asStudent:v=>v===undefined?ss('asStudent')==='1':ss('asStudent',v?'1':null)}})();
