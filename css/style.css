@@ -86,3 +86,4 @@ nav a.fl{border:1px solid var(--teal);color:var(--teal);font-weight:700;margin-l
 .cmd{margin:6px 0 10px;clear:both}.cmd>span{font-size:16px;font-weight:700}.cmd .code{margin:2px 0}.cmd pre{padding:12px 80px 12px 14px;min-height:50px;font-size:16px}.fact{margin:18px 0 10px}.fact th{width:110px;color:var(--teal);white-space:nowrap}
 @media(max-width:600px){.fact th{width:86px}.stp>li{grid-template-columns:34px minmax(0,1fr)}}
 .demo .spd+h3,.demo .spd+.cols{border-top:0;padding-top:0;margin-top:0}
+details .qq p{margin:0 0 12px;color:var(--ink)}
