@@ -1,5 +1,5 @@
 // Course content. Edit the text here; the pages build themselves from this file.
-const SITE={embed:true,students:false};
+const SITE={embed:true,students:true};
 const V={ // YouTube id: [title, channel]
 "LMRSS7ZYM50":["Half Duplex vs Full Duplex", "PowerCert Animated Videos"],
 "3QhU9jd03a0":["Computer Networks: Crash Course Computer Science #28", "CrashCourse"],

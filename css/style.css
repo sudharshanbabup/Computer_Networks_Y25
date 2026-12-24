@@ -73,3 +73,4 @@ nav .fl{color:var(--teal);font-weight:700}.files{white-space:nowrap}.row .files{
 @media(min-width:1001px){nav{gap:0 11px;flex-wrap:nowrap;white-space:nowrap}}
 .num .avg th,.num .avg td{border-top:2px solid var(--ink);font-weight:700}
 .fng{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:6px 34px;margin-top:10px}.fn{border-top:1px solid var(--line);padding:14px 0 10px}.fn h3{margin:0}.fn p{margin:5px 0}
+.staff .sec{display:block;font:400 18px/1.5 Carlito,Calibri,sans-serif;color:var(--ink,inherit)}
