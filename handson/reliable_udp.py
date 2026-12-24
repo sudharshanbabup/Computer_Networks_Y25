@@ -38,5 +38,5 @@ else:
                     s.sendto(struct.pack("!IB", n, n == len(parts) - 1) + parts[n], target)
         try:
             while True: waiting.discard(struct.unpack("!I", s.recv(10))[0])
-        except socket.timeout: pass
+        except (socket.timeout, ConnectionError): pass
     print(f"{len(parts)} pieces, {sent} packets sent, {time.time() - start:.2f} s")

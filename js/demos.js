@@ -4,7 +4,15 @@ const DEMO={};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let RUN=[];                                   // stop functions for running animations
 function stopAll(){RUN.forEach(f=>f());RUN=[]}
-function loop(f){let on=true,id;const g=t=>{if(!on)return;if(f(t)===false){on=false;return}id=requestAnimationFrame(g)};id=requestAnimationFrame(g);const s=()=>{on=false;cancelAnimationFrame(id)};RUN.push(s);return s}
+// One clock for all demos. It can be slowed down, paused and moved by one step. raw = true ignores the clock.
+const CLK=(()=>{const R=[['Very slow',.15],['Slow',.3],['Normal',.6],['Fast',1.3]];let i=2,b=1,m=performance.now(),lim=Infinity;try{const v=localStorage.getItem('speed');if(v!==null&&R[v])i=+v}catch(e){}
+ const now=()=>{const p=performance.now();b=Math.min(lim,b+Math.min(100,p-m)*(lim<Infinity?Math.max(.3,R[i][1]):R[i][1]));m=p;return b},tell=()=>document.dispatchEvent(new Event('clk'));
+ return{now,R,get i(){return i},get rate(){return R[i][1]},get paused(){return lim<Infinity},set(v){now();i=v;try{localStorage.setItem('speed',v)}catch(e){}tell()},pause(){lim=now();tell()},play(){now();lim=Infinity;tell()},step(){now();lim=b+300;tell()}}})();
+const later=(ms,f)=>{let t0;return loop(t=>{t0??=t;if(t-t0<ms)return;f();return false})};
+// buttons for the clock, the same in every demo
+function speedbar(full=true){const e=h('<div class="spd" role="group" aria-label="Speed"><span>Speed</span></div>'),B=CLK.R.map(([n],j)=>btn(n,()=>CLK.set(j))),p=btn('Pause',()=>CLK.paused?CLK.play():CLK.pause()),s=btn('One step',()=>{if(!CLK.paused)CLK.pause();CLK.step()}),st=h('<span class="note" role="status"></span>');const seg=h('<div class="seg"></div>');seg.append(...B);e.append(seg);if(full)e.append(p,s,st);
+ const d=()=>{B.forEach((q,j)=>{q.classList.toggle('on',j===CLK.i);q.setAttribute('aria-pressed',j===CLK.i)});p.textContent=CLK.paused?'Continue':'Pause';p.classList.toggle('on',CLK.paused);st.textContent=CLK.paused?'Paused':''};document.addEventListener('clk',d);RUN.push(()=>document.removeEventListener('clk',d));d();return e}
+function loop(f,raw){let on=true,id;const g=t=>{if(!on)return;if(f(raw?t:CLK.now())===false){on=false;return}id=requestAnimationFrame(g)};id=requestAnimationFrame(g);const s=()=>{on=false;cancelAnimationFrame(id)};RUN.push(s);return s}
 const h=(html)=>{const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
@@ -33,7 +41,7 @@ const say=()=>h('<p class="read" aria-live="polite"></p>'),out=()=>h('<pre class
 const E$=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=(v,d=2)=>{v=+v;return Math.abs(v)>=1e4?Math.round(v).toLocaleString('en-US'):String(+v.toFixed(d))};
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const tween=(ms,f,end)=>{let t0;if(calm)ms=1;return loop(t=>{t0??=t;const u=Math.min(1,(t-t0)/ms);f(u);if(u>=1){end&&end();return false}})};
+const tween=(ms,f,end)=>{let t0;return loop(t=>{t0??=t;const u=Math.min(1,(t-t0)/ms);f(u);if(u>=1){end&&end();return false}})};
 const tab=(H,R)=>`<table><thead><tr>${H.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const ip2n=s=>{const p=s.trim().split('.').map(Number);return p.length===4&&p.every(v=>Number.isInteger(v)&&v>=0&&v<256)?p.reduce((a,b)=>a*256+b,0):null},n2ip=n=>[24,16,8,0].map(k=>Math.floor(n/2**k)%256).join('.');
 
@@ -53,9 +61,9 @@ DEMO.bits=root=>{const[c,l,r]=cols();root.append(sub('Your name as a signal'),c)
   const Y=v=>205-v*70;ln(x,20,Y(.5),600,Y(.5),S,1.5);txt(x,'decision level 0.5 V',598,Y(.5)-10,14,G,'right');x.beginPath();for(let j=0;j<S0;j++)for(let q=0;q<12;q++){const X=20+(j+q/12)*w,y=Y(clamp(bits[j]+nz*seed[j*12+q],-1.1,1.9));(j||q)?x.lineTo(X,y):x.moveTo(X,y)}x.strokeStyle=N;x.lineWidth=2;x.stroke();txt(x,'sent',20,84,14,G,'left');txt(x,'received',20,320,14,G,'left');
   const o=[];for(let j=0;j<rx.length;j+=8)o.push(parseInt(rx.slice(j,j+8).join(''),2));const er=rx.filter((v,j)=>v!==bits[j]).length;let t=new TextDecoder().decode(new Uint8Array(o)).replace(/[\x00-\x1f\x7f]/g,'?');rd.innerHTML=`Received: <b>${E$(t)}</b>. Wrong bits: ${er} of ${bits.length}.`};
  l.append(k);r.append(i,ns,row(btn('New noise',()=>{re();d()})),rd,h('<p class="note">The receiver measures each bit twelve times and takes the mean. So a little noise does no harm.</p>'));i.q.addEventListener('input',d);d();
- root.append(sub('Who may talk, and when?'));const[k2,y]=cv(620,170,'Three data flows');const r2=say();let m=0;const M=['Simplex','Half-duplex','Full-duplex'];const st=()=>{let t0;loop(t=>{if(!k2.isConnected)return false;t0??=t;const u=((t-t0)/2600)%1;y.clearRect(0,0,620,170);ln(y,90,80,530,80,LG,10);pc(y,55,80,'A');pc(y,565,80,'B');const p=(a,v,q)=>env(y,a?90+440*v:530-440*v,q,a?T:CO);if(m===0)p(1,u,80);if(m===1)u<.5?p(1,u*2,80):p(0,u*2-1,80);if(m===2){p(1,u,66);p(0,u,96)}return!calm})};
+ root.append(sub('Who may talk, and when?'));const[k2,y]=cv(620,170,'Three data flows');const r2=say();let m=0;const M=['Simplex','Half-duplex','Full-duplex'];const st=()=>{let t0;loop(t=>{if(!k2.isConnected)return false;t0??=t;const u=((t-t0)/2600)%1;y.clearRect(0,0,620,170);ln(y,90,80,530,80,LG,10);pc(y,55,80,'A');pc(y,565,80,'B');const p=(a,v,q)=>env(y,a?90+440*v:530-440*v,q,a?T:CO);if(m===0)p(1,u,80);if(m===1)u<.5?p(1,u*2,80):p(0,u*2-1,80);if(m===2){p(1,u,66);p(0,u,96)}return true})};
  const tx=()=>r2.innerHTML=['A sends 100 MB in <b>8 s</b>. B can never answer.','A sends 100 MB, then B sends 100 MB: <b>16 s</b> together.','Both send 100 MB at the same time: <b>8 s</b> together.'][m]+' (100 Mb/s)';
- root.append(pick(M.map((n,j)=>[n,j]),v=>{m=v;tx();if(calm)st()}),k2,r2);tx();st()};
+ root.append(pick(M.map((n,j)=>[n,j]),v=>{m=v;tx()}),k2,r2);tx();st()};
 
 // ---------------------------------------------------------------- 1.2 topologies
 DEMO.topology=root=>{const[c,l,r]=cols();root.append(c);const[k,x]=cv(560,400,'A network with cables that can be cut');l.append(k,h('<p class="note">Click a cable, the switch or a computer to break it. Click again to repair.</p>'));let ty='star',n=6,P,E,bad=new Set();const rd=say();
