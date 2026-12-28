@@ -87,3 +87,4 @@ nav a.fl{border:1px solid var(--teal);color:var(--teal);font-weight:700;margin-l
 @media(max-width:600px){.fact th{width:86px}.stp>li{grid-template-columns:34px minmax(0,1fr)}}
 .demo .spd+h3,.demo .spd+.cols{border-top:0;padding-top:0;margin-top:0}
 details .qq p{margin:0 0 12px;color:var(--ink)}
+.vst{max-width:760px}.vst td:nth-child(2){width:45%}.vst i{display:inline-block;height:12px;background:var(--mark);margin-right:8px}

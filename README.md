@@ -16,6 +16,7 @@ Website: https://sudharshanbabup.github.io/Computer_Networks_Y25/
 | `js/course.js` | syllabus, hands-on texts, 60 projects with details |
 | `js/config.js` | address of the team registration, sessions with open answers |
 | `js/demos.js`, `js/demos2.js`, `js/demos3.js`, `js/demos4.js` | the interactive demos |
+| `js/visits.js` | visitor numbers for each day, shown on the Faculty page |
 | `PHOTO_CREDITS.md` | sources and licences of the photos |
 
 To test on your computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
