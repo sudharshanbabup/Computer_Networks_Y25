@@ -8,6 +8,7 @@ Website: https://sudharshanbabup.github.io/Computer_Networks_Y25/
 |---|---|
 | `locked/` | 45 lectures, encrypted. They open three per week, see `js/slides.js` |
 | `data/locks.json` | opening dates and time locks |
+| `js/live.js` | opens or hides a lecture with one click on the Faculty page |
 | `handson/` | Programs for 24 experiments, Python and C |
 | `captures/` | packet captures for Wireshark |
 | `questions/` | question bank: one theory question and one problem for each session |
