@@ -2,7 +2,8 @@
 // 1. a faculty code (data/faculty.json), 2. the date: the time lock in data/locks.json opens by itself with the public random numbers of drand.love,
 // 3. a lecture opened early with one click on the Faculty page (js/live.js), 4. a link from a teacher (#m1s1?k=...).
 const SLIDES=(()=>{const mem={},ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}},ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){return mem[k]=v===undefined?mem[k]:v}};
-const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));let LK=null,ST=null,F=null;try{F=JSON.parse(ss('fac')||'null')}catch(e){}
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));let LK=null,ST=null,F=null;try{F=JSON.parse(ss('fac')||'null')}catch(e){}if(F&&F.adm&&!F.adm.ans)F=null; // signed in before the newest buttons: sign in once more
+
 const locks=async()=>LK??=await fetch('data/locks.json').then(r=>r.json()),state=async f=>{if(!ST||f)ST=await SITEAPI().catch(()=>({}));return ST};
 const fac=()=>F&&ss('asStudent')!=='1',own=()=>F;
 const when=t=>new Date(t).toLocaleString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'})+' (India)',day=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'});

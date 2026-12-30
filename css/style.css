@@ -88,3 +88,5 @@ nav a.fl{border:1px solid var(--teal);color:var(--teal);font-weight:700;margin-l
 .demo .spd+h3,.demo .spd+.cols{border-top:0;padding-top:0;margin-top:0}
 details .qq p{margin:0 0 12px;color:var(--ink)}
 .vst{max-width:760px}.vst td:nth-child(2){width:45%}.vst i{display:inline-block;height:12px;background:var(--mark);margin-right:8px}
+.anb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border:1px solid var(--line);background:var(--soft);padding:12px 16px;margin:10px 0 14px}.anb .note{flex:0 1 auto}.anp{overflow-x:auto}.anp img{display:block;width:100%;max-width:900px;height:auto;border:1px solid var(--line);margin:0 0 12px}
+@media(max-width:600px){.anp img{min-width:620px}}
